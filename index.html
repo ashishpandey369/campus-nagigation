@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS Campus Navigator</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn mobile-only" aria-label="Toggle sidebar">☰</button>
+  <div class="logo" title="Replace with ACS College logo">ACS</div>
+  <h1>ACS Campus Navigator</h1>
+  <div class="search">
+    <input id="search" type="text" autocomplete="off" placeholder="Search buildings, facilities, locations...">
+    <button id="clearSearch" class="icon-btn" hidden aria-label="Clear search">✕</button>
+    <ul id="sugg" hidden></ul>
+  </div>
+  <button class="icon-btn" id="settingsBtn" title="Routing settings">👤</button>
+</header>
+<main>
+  <aside id="sidebar">
+    <section class="nav-panel">
+      <h2>Get Directions</h2>
+      <select id="from"></select>
+      <div class="swap-row"><button id="swap" class="icon-btn" title="Swap">⇅</button></div>
+      <select id="to"></select>
+      <div class="btn-row">
+        <button id="go" class="primary">Get Directions</button>
+        <button id="clearRoute">Clear route</button>
+      </div>
+      <button id="coverage" class="link">Check OSM path coverage of campus</button>
+      <div id="result"></div>
+    </section>
+    <h2 class="list-title">All Campus Locations</h2>
+    <div id="list"></div>
+  </aside>
+  <section id="mapwrap">
+    <div id="filters"></div>
+    <div id="map"></div>
+    <div class="map-btns">
+      <button id="locate" class="fab" title="Find my location">◎</button>
+      <button id="reset" class="fab light" title="Reset map view">⟲</button>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="locations.js"></script>
+<script src="routing.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
