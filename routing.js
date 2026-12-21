@@ -42,18 +42,36 @@
   }
 
   function localRoute(from, to) {
+    if (!from.id || !to.id) return null;
     const nodes = {};
     LOCATIONS.forEach(l => nodes[l.id] = l);
     GRAPH.junctions.forEach(j => nodes[j.id] = j);
     const r = dijkstra(nodes, GRAPH.edges, from.id, to.id);
     if (!r) return null;
     return {
+      mode: "path",
       source: "Verified campus graph (Dijkstra)",
       coords: r.path.map(id => [nodes[id].lat, nodes[id].lng]),
       distance: r.distance, duration: r.distance / WALK_SPEED,
       steps: r.path.slice(1).map((id, i) => ({
         text: `Walk to ${nodes[id].name || "junction " + id}`, distance: dist(nodes[r.path[i]], nodes[id]) })),
       gapStart: 0, gapEnd: 0
+    };
+  }
+
+  function getBridge(from, to) {
+    const distance = dist(from, to);
+    return {
+      mode: "bridge",
+      source: "Inside campus bridge (direct line)",
+      coords: [[from.lat, from.lng], [to.lat, to.lng]],
+      distance,
+      duration: distance / WALK_SPEED,
+      steps: [
+        { text: `Head directly from ${from.name || "Source"} toward ${to.name || "Destination"}`, distance }
+      ],
+      gapStart: 0,
+      gapEnd: 0
     };
   }
 
@@ -103,5 +121,5 @@
     return { error: `No verified route available. Online routing: ${err}. The local campus graph has no connected path between these locations yet.` };
   }
 
-  window.Routing = { getRoute, dijkstra, localRoute, dist, GRAPH, GAP_LIMIT };
+  window.Routing = { getRoute, getBridge, dijkstra, localRoute, dist, GRAPH, GAP_LIMIT };
 })();

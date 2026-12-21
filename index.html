@@ -2,36 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b6b3a">
 <title>ACS Campus Navigator</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <button id="menuBtn" class="icon-btn mobile-only" aria-label="Toggle sidebar">☰</button>
+  <button id="menuBtn" type="button" class="icon-btn mobile-only" aria-label="Toggle sidebar">☰</button>
   <div class="logo" title="Replace with ACS College logo">ACS</div>
   <h1>ACS Campus Navigator</h1>
-  <div class="search">
-    <input id="search" type="text" autocomplete="off" placeholder="Search buildings, facilities, locations...">
-    <button id="clearSearch" class="icon-btn" hidden aria-label="Clear search">✕</button>
+  <search class="search">
+    <label for="search" class="visually-hidden">Search campus locations</label>
+    <input id="search" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search buildings, facilities, locations...">
+    <button id="clearSearch" type="button" class="icon-btn" hidden aria-label="Clear search">✕</button>
     <ul id="sugg" hidden></ul>
-  </div>
-  <button class="icon-btn" id="settingsBtn" title="Routing settings">👤</button>
+  </search>
+  <button type="button" class="icon-btn" id="settingsBtn" title="Routing settings" aria-label="Routing settings">👤</button>
 </header>
 <main>
-  <aside id="sidebar">
-    <section class="nav-panel">
-      <h2>Get Directions</h2>
-      <select id="from"></select>
-      <div class="swap-row"><button id="swap" class="icon-btn" title="Swap">⇅</button></div>
-      <select id="to"></select>
-      <div class="btn-row">
-        <button id="go" class="primary">Get Directions</button>
-        <button id="clearRoute">Clear route</button>
+  <div id="backdrop" class="backdrop" hidden></div>
+  <aside id="sidebar" aria-label="Directions and campus locations">
+    <div class="drawer-head mobile-only">
+      <strong>Navigation Menu</strong>
+      <button id="closeSidebar" type="button" class="icon-btn" aria-label="Close sidebar">✕</button>
+    </div>
+    <section class="nav-panel" aria-labelledby="dir-heading">
+      <h2 id="dir-heading">Get Directions</h2>
+
+      <div class="dir-field">
+        <label for="fromInput">Source</label>
+        <div class="field-box">
+          <input id="fromInput" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search source or tap blue aim..." aria-expanded="false" aria-controls="fromMenu">
+          <button id="clearFrom" type="button" class="icon-btn field-clear" hidden aria-label="Clear source">✕</button>
+          <button id="useMyLoc" type="button" class="aim-btn" title="Use my current location" aria-label="Use my current location as source">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="fromMenu" class="combo-menu" hidden></div>
+        </div>
       </div>
-      <button id="coverage" class="link">Check OSM path coverage of campus</button>
-      <div id="result"></div>
+
+      <div class="swap-row">
+        <button id="swap" type="button" class="icon-btn" title="Swap source and destination" aria-label="Swap source and destination">⇅</button>
+      </div>
+
+      <div class="dir-field">
+        <div class="field-head">
+          <label for="toInput">Destination</label>
+          <button id="insideCampusBtn" type="button" class="campus-btn" aria-expanded="false" aria-controls="campusPanel">🏛️ Inside Campus</button>
+        </div>
+        <div class="field-box">
+          <input id="toInput" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search any destination..." aria-expanded="false" aria-controls="toMenu">
+          <button id="clearTo" type="button" class="icon-btn field-clear" hidden aria-label="Clear destination">✕</button>
+          <div id="toMenu" class="combo-menu" hidden></div>
+        </div>
+        <div id="campusPanel" class="campus-panel" hidden></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="go" type="button" class="primary">Get Directions</button>
+        <button id="clearRoute" type="button">Clear route</button>
+      </div>
+      <button id="coverage" type="button" class="link">Check OSM path coverage of campus</button>
+      <div id="result" aria-live="polite"></div>
     </section>
     <h2 class="list-title">All Campus Locations</h2>
     <div id="list"></div>
@@ -40,8 +78,8 @@
     <div id="filters"></div>
     <div id="map"></div>
     <div class="map-btns">
-      <button id="locate" class="fab" title="Find my location">◎</button>
-      <button id="reset" class="fab light" title="Reset map view">⟲</button>
+      <button id="locate" type="button" class="fab" title="Find my location" aria-label="Find my location">◎</button>
+      <button id="reset" type="button" class="fab light" title="Reset map view" aria-label="Reset map view">⟲</button>
     </div>
   </section>
 </main>
